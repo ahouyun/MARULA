@@ -1,0 +1,10 @@
+{
+  "name": "MARULA anonymous smoke sample",
+  "sampling_interval": "one abstract time step",
+  "nodes": ["node_0", "node_1", "node_2"],
+  "value_columns": ["node_0", "node_1", "node_2"],
+  "train_rows": 8,
+  "prediction_horizon": 2,
+  "seed": 2025,
+  "status": "synthetic contract test only"
+}

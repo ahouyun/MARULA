@@ -1,0 +1,55 @@
+paper_route: MARULA_current
+main_model: MARULA
+formal_seed: 2025
+
+main_datasets:
+  - Alameda
+  - Contra_Costa
+  - Orange
+
+supplementary_model: STFACH
+supplementary_datasets:
+  - PEMS03
+  - PEMS04
+  - PEMS07
+  - PEMS08
+
+lifecycle:
+  - shared_initialization
+  - city_training
+  - shared_parameter_partition
+  - fedavg_merge
+  - task_arithmetic_merge
+  - decomposed_merge
+  - city_rebuild
+  - aligned_city_unlearning
+  - node_pollution_stress_test
+  - window_pollution_stress_test
+
+main_city_training:
+  max_epochs: 100
+  patience: 20
+  batch_size: 8
+  eval_batch_size: 16
+  initialization: shared_init.pt
+
+joint_pilot:
+  dataset: BayAreaJoint
+  max_epochs: 10
+  patience: 5
+  batch_size: 2
+  eval_batch_size: 4
+
+pollution_targets:
+  - Alameda_node_p10
+  - Alameda_window_p10
+  - Contra_Costa_node_p10
+  - Contra_Costa_window_p10
+  - Orange_node_p10
+  - Orange_window_p10
+
+evaluation:
+  mape_mask: abs(target) >= 1
+  mape_unit: percent
+
+

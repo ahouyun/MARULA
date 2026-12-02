@@ -1,0 +1,31 @@
+{
+  "model": "MARULA",
+  "route": "primary_three_city",
+  "seed": 2025,
+  "cities": {
+    "Alameda": {"nodes": 521},
+    "Contra_Costa": {"nodes": 496},
+    "Orange": {"nodes": 990}
+  },
+  "data": {
+    "input_len": 12,
+    "output_len": 12,
+    "time_of_day_size": 288,
+    "day_of_week_size": 7,
+    "train_val_test_ratio": [0.7, 0.1, 0.2]
+  },
+  "model_parameters": {
+    "alpha": 2,
+    "F_low": 3,
+    "embed_size": 64,
+    "hidden_size": 128,
+    "fc_hidden_size": 128
+  },
+  "training": {
+    "max_epochs": 100,
+    "patience": 20,
+    "batch_size": 8,
+    "eval_batch_size": 16
+  },
+  "checkpoint_policy": "Binary checkpoints are distributed separately only after size, license, and anonymization checks."
+}
